@@ -1,0 +1,107 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  background: #0b0e11;
+  color: #eaecef;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.wallet-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: #161a1e;
+  border: 1px solid #2b3139;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.wallet-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge {
+  margin-left: 8px;
+  padding: 3px 8px;
+  font-size: 12px;
+  border-radius: 999px;
+  background: rgba(240, 185, 11, 0.15);
+  color: #f0b90b;
+}
+
+button {
+  background: #f0b90b;
+  color: #0b0e11;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #2b3139;
+  color: #eaecef;
+}
+
+.btn-warn {
+  background: #f6465d;
+  color: #ffffff;
+}
+
+.status-ok {
+  color: #0ecb81;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.card {
+  background: #161a1e;
+  border: 1px solid #2b3139;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.info-box {
+  background: #0b0e11;
+  border: 1px solid #2b3139;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 16px 0;
+  word-break: break-all;
+}
+
+a {
+  color: #f0b90b;
+}
+
+.muted {
+  color: #848e9c;
+  font-size: 14px;
+}
+
+.error-text {
+  width: 100%;
+  margin: 4px 0 0;
+  color: #f6465d;
+  font-size: 13px;
+}
