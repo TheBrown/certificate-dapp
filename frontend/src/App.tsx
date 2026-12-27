@@ -1,6 +1,7 @@
 import { useConnection } from "wagmi";
 import { WalletBar } from "./components/WalletBar";
 import { VerifyPanel } from "./components/VerifyPanel";
+import { IssuePanel } from "./components/IssuePanel";
 import { BSCSCAN_TESTNET_URL, CONTRACT_ADDRESS } from "./contract";
 
 export default function App() {
@@ -25,10 +26,12 @@ export default function App() {
 
         <VerifyPanel />
 
+        <IssuePanel />
+
         <p className="muted">
           {isConnected ? "Wallet connected. " : "No wallet connected. "}
-          Verifying is public and free either way. Next step (Lesson 11): issue a
-          certificate from the owner wallet.
+          Verifying is public and free. Issuing needs the owner wallet and a little
+          test BNB.
         </p>
       </main>
     </div>

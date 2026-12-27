@@ -11,6 +11,13 @@ export const BSCSCAN_TESTNET_URL = "https://testnet.bscscan.com";
 export const certificateRegistryAbi = [
   {
     type: "function",
+    name: "owner",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "address" }],
+  },
+  {
+    type: "function",
     name: "issuerName",
     stateMutability: "view",
     inputs: [],
@@ -22,6 +29,29 @@ export const certificateRegistryAbi = [
     stateMutability: "view",
     inputs: [],
     outputs: [{ name: "", type: "uint256" }],
+  },
+  {
+    type: "function",
+    name: "issue",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "certHash", type: "bytes32" },
+      { name: "recipientName", type: "string" },
+      { name: "course", type: "string" },
+    ],
+    outputs: [{ name: "id", type: "uint256" }],
+  },
+  {
+    type: "event",
+    name: "CertificateIssued",
+    inputs: [
+      { name: "id", type: "uint256", indexed: true },
+      { name: "certHash", type: "bytes32", indexed: true },
+      { name: "issuer", type: "address", indexed: true },
+      { name: "recipientName", type: "string", indexed: false },
+      { name: "course", type: "string", indexed: false },
+      { name: "issuedAt", type: "uint256", indexed: false },
+    ],
   },
   {
     type: "function",
