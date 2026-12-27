@@ -105,3 +105,77 @@ a {
   color: #f6465d;
   font-size: 13px;
 }
+
+/* Lesson 10: Verify panel */
+.verify {
+  margin-top: 20px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.verify-form {
+  display: flex;
+  gap: 8px;
+}
+
+.verify-form input {
+  flex: 1;
+  min-width: 0;
+  background: #0b0e11;
+  color: #eaecef;
+  border: 1px solid #2b3139;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 15px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.verify-form input:focus {
+  outline: none;
+  border-color: #f0b90b;
+}
+
+.result {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 10px;
+  border: 1px solid #2b3139;
+  background: #0b0e11;
+}
+
+.result h3 {
+  margin: 0 0 10px;
+}
+
+.result-valid {
+  border-color: #0ecb81;
+}
+
+.result-revoked {
+  border-color: #f0b90b;
+}
+
+.result-missing,
+.result-error {
+  border-color: #f6465d;
+}
+
+.result dl {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 6px 12px;
+  margin: 0 0 12px;
+}
+
+.result dt {
+  color: #848e9c;
+}
+
+.result dd {
+  margin: 0;
+  word-break: break-all;
+}
