@@ -80,6 +80,27 @@ export const certificateRegistryAbi = [
   },
   {
     type: "function",
+    name: "revoke",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "id", type: "uint256" },
+      { name: "reason", type: "string" },
+    ],
+    outputs: [],
+  },
+  {
+    type: "event",
+    name: "CertificateRevoked",
+    inputs: [
+      { name: "id", type: "uint256", indexed: true },
+      { name: "certHash", type: "bytes32", indexed: true },
+      { name: "issuer", type: "address", indexed: true },
+      { name: "reason", type: "string", indexed: false },
+      { name: "revokedAt", type: "uint256", indexed: false },
+    ],
+  },
+  {
+    type: "function",
     name: "verifyByHash",
     stateMutability: "view",
     inputs: [{ name: "certHash", type: "bytes32" }],

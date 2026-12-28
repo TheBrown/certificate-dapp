@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from "react";
 import {
     useConnection,
     useReadContract,
@@ -42,6 +42,9 @@ export function IssuePanel() {
     const [recipientName, setRecipientName] = useState("");
     const [course, setCourse] = useState("");
     const [certificateText, setCertificateText] = useState("");
+    const [file, setFile] = useState<File | null>(null);
+    const [fileHash, setFileHash] = useState<`0x${string}` | null>(null);
+    const [fileError, setFileError] = useState<string | null>(null);
     const [formError, setFormError] = useState<string | null>(null);
 
     const owner = useReadContract({
@@ -64,12 +67,40 @@ export function IssuePanel() {
         chainId: bscTestnet.id,
     });
 
-    // keccak256 of the certificate text, the same fingerprint the contract stores
-    const certHash = useMemo(() => {
+    // Hash the raw bytes of the chosen file. The file never leaves the browser.
+    useEffect(() => {
+        let cancelled = false;
+        if (!file) {
+            setFileHash(null);
+            setFileError(null);
+            return;
+        }
+        setFileHash(null);
+        setFileError(null);
+        void file
+            .arrayBuffer()
+            .then((buffer) => {
+                if (cancelled) return;
+                // keccak256 accepts a Uint8Array of the file bytes (viem docs).
+                setFileHash(keccak256(new Uint8Array(buffer)));
+            })
+            .catch(() => {
+                if (!cancelled) setFileError("Could not read that file. Try choosing it again.");
+            });
+        return () => {
+            cancelled = true;
+        };
+    }, [file]);
+
+    // If a file is chosen, its byte hash is the certificate hash.
+    // Otherwise keep Lesson 11: keccak256 of the certificate text.
+    const textHash = useMemo(() => {
         const text = certificateText.trim();
         if (!text) return null;
         return keccak256(stringToHex(text));
     }, [certificateText]);
+
+    const certHash = file ? fileHash : textHash;
 
     const isOwner =
         !!address &&
@@ -111,8 +142,16 @@ export function IssuePanel() {
             setFormError("Only the owner wallet can issue a certificate.");
             return;
         }
-        if (!recipientName.trim() || !course.trim() || !certHash) {
-            setFormError("Fill in the recipient name, the course, and the certificate text.");
+        if (!recipientName.trim() || !course.trim()) {
+            setFormError("Fill in the recipient name and the course.");
+            return;
+        }
+        if (file && !fileHash) {
+            setFormError(fileError ?? "Still hashing the file. Wait a moment and try again.");
+            return;
+        }
+        if (!certHash) {
+            setFormError("Choose a certificate file, or paste the certificate text.");
             return;
         }
 
@@ -172,17 +211,45 @@ export function IssuePanel() {
                     />
                 </label>
                 <label>
-                    Certificate text
+                    Certificate file (PDF or any file)
+                    <input
+                        type="file"
+                        accept=".pdf,application/pdf,.txt,text/plain,image/*"
+                        onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                            setFile(e.target.files?.[0] ?? null);
+                        }}
+                    />
+                </label>
+                {file && (
+                    <p className="hash-preview">
+                        File: <strong>{file.name}</strong> · {file.size.toLocaleString()} bytes
+                        {fileHash ? "" : " · hashing…"}
+                        {" "}
+                        <button
+                            type="button"
+                            className="btn-secondary"
+                            onClick={() => setFile(null)}
+                        >
+                            Clear file
+                        </button>
+                    </p>
+                )}
+                {fileError && <p className="error-text">{fileError}</p>}
+
+                <label>
+                    Certificate text {file ? "(ignored while a file is selected)" : "(used only if no file is selected)"}
                     <textarea
                         value={certificateText}
                         onChange={(e) => setCertificateText(e.target.value)}
                         placeholder="Paste the certificate details. The app hashes this text."
                         rows={3}
+                        disabled={!!file}
                     />
                 </label>
 
                 <p className="hash-preview">
-                    keccak256: <code>{certHash ?? "—"}</code>
+                    keccak256 {file ? "of the file bytes" : "of the text"}:{" "}
+                    <code>{certHash ?? "—"}</code>
                 </p>
 
                 <button type="submit" disabled={busy || !isOwner || wrongNetwork}>

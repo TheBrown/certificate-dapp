@@ -2,6 +2,7 @@ import { useConnection } from "wagmi";
 import { WalletBar } from "./components/WalletBar";
 import { VerifyPanel } from "./components/VerifyPanel";
 import { IssuePanel } from "./components/IssuePanel";
+import { RevokePanel } from "./components/RevokePanel";
 import { BSCSCAN_TESTNET_URL, CONTRACT_ADDRESS } from "./contract";
 
 export default function App() {
@@ -28,9 +29,11 @@ export default function App() {
 
         <IssuePanel />
 
+        <RevokePanel />
+
         <p className="muted">
           {isConnected ? "Wallet connected. " : "No wallet connected. "}
-          Verifying is public and free. Issuing needs the owner wallet and a little
+          Verifying is public and free. Issuing and revoking need the owner wallet and a little
           test BNB.
         </p>
       </main>
