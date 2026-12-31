@@ -86,3 +86,10 @@ npm run build
 The production files are written to `frontend/dist`.
 
 For educational purposes only, not financial advice.
+
+## Live demo
+
+- Website: https://cert.saleumsack.com
+- Verified contract (BSC Testnet): https://testnet.bscscan.com/address/0x133b6765f8a3951f7a0ce32008d8f4f54fe7c598#code
+
+Testnet only. No real funds.
